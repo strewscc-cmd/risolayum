@@ -495,35 +495,13 @@
                 <span class="absolute left-3 bottom-10 text-xl animate-puff select-none">💨</span>
                 <span class="absolute left-1 bottom-14 text-base animate-puff-delayed select-none">🤍</span>
 
-                <!-- Gambar Stiker Skuter User dengan Fallback SVG -->
-                <img 
-                    src="Untitled design (1).png" 
-                    alt="Kak Arum Naik Skuter" 
-                    class="w-44 h-44 object-contain animate-scooter relative z-10"
-                    onerror="this.style.display='none'; document.getElementById('scooter-fallback-svg').classList.remove('hidden');"
+                <!-- Ilustrasi pengantar risol dari aset repository -->
+                <img
+                    src="./Untitled%20design%20%281%29.png"
+                    alt="Kak Arum mengantar risol"
+                    class="w-48 h-44 object-contain animate-scooter relative z-10"
+                    onerror="this.onerror=null; this.alt='Gambar pengantar risol tidak dapat dimuat';"
                 >
-
-                <!-- Fallback SVG Skuter Kuning Lucu jika file lokal belum ter-load -->
-                <svg id="scooter-fallback-svg" viewBox="0 0 160 140" class="hidden w-44 h-44 animate-scooter relative z-10">
-                    <!-- Roda Belakang & Depan -->
-                    <circle cx="42" cy="112" r="16" fill="#A16207" stroke="#063985" stroke-width="3"/>
-                    <circle cx="42" cy="112" r="6" fill="#FDE047"/>
-                    <circle cx="118" cy="112" r="16" fill="#A16207" stroke="#063985" stroke-width="3"/>
-                    <circle cx="118" cy="112" r="6" fill="#FDE047"/>
-                    <!-- Body Skuter Kuning -->
-                    <path d="M30 105 Q28 80 58 80 L92 80 Q95 55 112 55 L122 55 Q128 85 125 108 L30 108 Z" fill="#FACC15" stroke="#063985" stroke-width="3"/>
-                    <!-- Jok Coklat -->
-                    <rect x="44" y="72" width="38" height="10" rx="5" fill="#92400E" stroke="#063985" stroke-width="2.5"/>
-                    <!-- Pengendara Baju Ungu -->
-                    <rect x="56" y="42" width="24" height="32" rx="10" fill="#A855F7" stroke="#063985" stroke-width="2.5"/>
-                    <path d="M74 52 L104 56" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-                    <path d="M74 52 L104 56" stroke="#063985" stroke-width="2.5" stroke-linecap="round"/>
-                    <!-- Kepala Lucu -->
-                    <circle cx="72" cy="26" r="16" fill="#FDE68A" stroke="#063985" stroke-width="2.5"/>
-                    <path d="M56 24 Q62 8 84 14 Q90 22 86 28" fill="#1E293B"/>
-                    <circle cx="78" cy="24" r="2" fill="#063985"/>
-                    <circle cx="82" cy="29" r="2.5" fill="#F43F5E"/>
-                </svg>
 
                 <!-- Garis Jalanan Bergerak -->
                 <div class="absolute bottom-2 left-4 right-4 h-1.5 animate-road rounded-full"></div>
