@@ -195,7 +195,7 @@
         <!-- Badge Status Toko -->
         <div class="inline-flex items-center gap-2 bg-white border-2 border-arum-blue-dark px-4 py-1.5 rounded-full shadow-retro-sm mb-4 transform -rotate-1">
             <span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-ping"></span>
-            <span class="text-xs md:text-sm font-bold text-arum-blue-dark tracking-wide">BUKA TERUS!DITUTUP KALAU LAGI MANDI DAN TIDUR ✨</span>
+            <span class="text-xs md:text-sm font-bold text-arum-blue-dark tracking-wide">open for orders • slow response kalau lagi offline</span>
         </div>
 
         <!-- Judul Utama Persis Poster -->
@@ -209,14 +209,14 @@
         </div>
 
         <p class="mt-4 max-w-lg mx-auto text-slate-600 font-medium text-sm sm:text-base bg-white/80 backdrop-blur-sm px-4 py-2 rounded-2xl border-2 border-dashed border-arum-blue/40">
-            Jajanan kriuk di luar, lumer di dalam! Pilih menu favoritmu di bawah ini, masukin keranjang, dan dapetin struk gemas dari Kak Arum~ 🥟🧡💙
+            lagi pengin ngemil? pilih risol favoritmu, checkout, terus kirim struknya ke @altewnative.
         </p>
 
         <!-- Tombol Gacha & Shortcut Keranjang -->
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button onclick="gachaMenu()" class="group relative inline-flex items-center gap-2 bg-arum-yellow hover:bg-amber-300 text-arum-blue-dark font-bold px-5 py-3 rounded-2xl border-2 border-arum-blue-dark shadow-retro active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer">
                 <span class="text-xl group-hover:rotate-180 transition-transform duration-500">🎲</span>
-                <span>Bingung jajan apa? Gacha aja!</span>
+                <span>bingung pilih? serahkan ke gacha</span>
             </button>
 
             <button onclick="toggleCart()" class="md:hidden inline-flex items-center gap-2 bg-arum-blue text-white font-bold px-5 py-3 rounded-2xl border-2 border-arum-blue-dark shadow-retro-orange active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">
@@ -236,16 +236,16 @@
                 <div class="flex items-center justify-between flex-wrap gap-3 mb-6 bg-white p-3 rounded-3xl border-2 border-arum-blue-dark shadow-retro-sm">
                     <div class="flex items-center gap-2 flex-wrap" id="filter-buttons">
                         <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-2xl font-bold text-sm transition-all bg-arum-blue text-white border-2 border-arum-blue-dark shadow-retro-sm">
-                            ✨ Semua Menu (6)
+                            semua menu (6)
                         </button>
                         <button onclick="setFilter('gurih')" data-filter="gurih" class="filter-btn px-4 py-2 rounded-2xl font-bold text-sm transition-all bg-arum-blue-light text-arum-blue-dark hover:bg-blue-200 border-2 border-transparent">
-                             Savory / Gurih Nagih 🧀
+                             savory / gurih
                         </button>
                         <button onclick="setFilter('manis')" data-filter="manis" class="filter-btn px-4 py-2 rounded-2xl font-bold text-sm transition-all bg-arum-orange-light text-arum-orange hover:bg-orange-200 border-2 border-transparent">
-                            Sweet / Manis Lumer 🍫
+                            sweet / manis
                         </button>
                     </div>
-                    <span class="text-xs font-semibold text-slate-400 hidden sm:inline px-2">Harga pelajar banget!</span>
+                    <span class="text-xs font-semibold text-slate-400 hidden sm:inline px-2">jajan tanpa mikir dua kali</span>
                 </div>
 
                 <!-- Menu Cards Grid -->
@@ -264,12 +264,12 @@
                                 🛍️
                             </div>
                             <div>
-                                <h2 class="font-bold text-lg leading-tight">Keranjang Jajan</h2>
-                                <p class="text-xs text-blue-100">Pesananmu siap dicatat!</p>
+                                <h2 class="font-bold text-lg leading-tight">keranjang</h2>
+                                <p class="text-xs text-blue-100">cek dulu sebelum checkout</p>
                             </div>
                         </div>
                         <button onclick="clearCart()" id="clear-cart-btn" class="hidden text-xs bg-white/20 hover:bg-red-500 text-white px-2.5 py-1.5 rounded-xl font-semibold transition-colors cursor-pointer" title="Kosongkan keranjang">
-                            Reset 🗑️
+                            reset
                         </button>
                     </div>
 
@@ -280,8 +280,8 @@
                             <div class="w-20 h-20 mx-auto bg-arum-blue-light rounded-full flex items-center justify-center text-4xl mb-3 border-2 border-dashed border-arum-blue animate-bounce">
                                 🥺
                             </div>
-                            <p class="font-bold text-arum-blue-dark text-base">Keranjangmu masih sepi nih...</p>
-                            <p class="text-xs text-slate-500 mt-1">Yuk pencet tombol <span class="font-bold text-arum-orange">+ Tambah</span> di menu sebelah biar Kak Arum semangat gorengnya!</p>
+                            <p class="font-bold text-arum-blue-dark text-base">belum ada pesanan</p>
+                            <p class="text-xs text-slate-500 mt-1">klik <span class="font-bold text-arum-orange">+ Tambah</span> untuk mulai jajan.</p>
                         </div>
 
                         <!-- Cart Items List -->
@@ -294,35 +294,35 @@
                             <!-- Nama Pemesan -->
                             <div>
                                 <label class="block text-xs font-bold text-arum-blue-dark mb-1">Nama Pemesan:</label>
-                                <input type="text" id="customer-name" placeholder="Contoh: Bestie Arum / Mas Ganteng..." class="w-full px-3.5 py-2 text-sm bg-slate-50 border-2 border-slate-300 focus:border-arum-blue rounded-xl outline-none transition-colors font-medium">
+                                <input type="text" id="customer-name" placeholder="nama atau username X" class="w-full px-3.5 py-2 text-sm bg-slate-50 border-2 border-slate-300 focus:border-arum-blue rounded-xl outline-none transition-colors font-medium">
                             </div>
 
                             <!-- Catatan Lucu Preset -->
                             <div>
-                                <label class="block text-xs font-bold text-arum-blue-dark mb-1">Request Spesial ke Kak Arum:</label>
+                                <label class="block text-xs font-bold text-arum-blue-dark mb-1">catatan pesanan (opsional)</label>
                                 <div class="flex flex-wrap gap-1.5 mb-2">
-                                    <button type="button" onclick="setNote('Banyakin mayonya kak! 🤍')" class="text-[11px] bg-arum-blue-light hover:bg-blue-200 text-arum-blue-dark font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
-                                        + Banyakin mayo 🤍
+                                    <button type="button" onclick="setNote('extra mayo, please')" class="text-[11px] bg-arum-blue-light hover:bg-blue-200 text-arum-blue-dark font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                        + extra mayo
                                     </button>
-                                    <button type="button" onclick="setNote('Cabe rawitnya yang pedes kayak omongan tetangga 🌶️')" class="text-[11px] bg-arum-orange-light hover:bg-orange-200 text-arum-orange font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
-                                        + Cabe pedes 🌶️
+                                    <button type="button" onclick="setNote('extra cabai rawit')" class="text-[11px] bg-arum-orange-light hover:bg-orange-200 text-arum-orange font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                        + extra cabai
                                     </button>
-                                    <button type="button" onclick="setNote('Bungkus pake doa biar cepet kaya ✨')" class="text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
-                                        + Doa cepet kaya ✨
+                                    <button type="button" onclick="setNote('pisahkan cabainya')" class="text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-800 font-semibold px-2.5 py-1 rounded-lg transition-colors cursor-pointer">
+                                        + cabai dipisah
                                     </button>
                                 </div>
-                                <input type="text" id="order-note" placeholder="Tulis catatan lucu lainnya..." class="w-full px-3.5 py-2 text-sm bg-slate-50 border-2 border-slate-300 focus:border-arum-orange rounded-xl outline-none transition-colors font-medium">
+                                <input type="text" id="order-note" placeholder="ada request lain?" class="w-full px-3.5 py-2 text-sm bg-slate-50 border-2 border-slate-300 focus:border-arum-orange rounded-xl outline-none transition-colors font-medium">
                             </div>
 
                             <!-- Total Summary -->
                             <div class="bg-arum-orange-light p-3.5 rounded-2xl border-2 border-arum-orange/40 space-y-1">
                                 <div class="flex justify-between text-xs font-semibold text-slate-600">
-                                    <span>Total Jajanan</span>
+                                    <span>jumlah item</span>
                                     <span id="summary-qty">0 pcs</span>
                                 </div>
                                 <div class="flex justify-between text-xs font-semibold text-slate-600">
-                                    <span>Biaya Senyum Kak Arum</span>
-                                    <span class="text-green-600 font-bold">GRATIS!</span>
+                                    <span>biaya tambahan</span>
+                                    <span class="text-green-600 font-bold">Rp 0</span>
                                 </div>
                                 <div class="flex justify-between items-center pt-1.5 border-t border-arum-orange/20">
                                     <span class="font-bold text-arum-blue-dark text-sm">Total Bayar </span>
@@ -332,7 +332,7 @@
 
                             <!-- Checkout Button -->
                             <button onclick="processCheckout()" class="w-full bg-arum-orange hover:bg-orange-600 text-white font-bold py-3.5 px-4 rounded-2xl border-2 border-arum-blue-dark shadow-retro active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer">
-                                <span>Checkout Pesananmu!</span>
+                                <span>checkout</span>
                                 <span>🚀</span>
                             </button>
                         </div>
@@ -347,7 +347,7 @@
         <div class="max-w-4xl mx-auto">
             <p class="font-retro text-xl text-arum-orange">Risol Mayo Arum</p>
             <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
-                Dibuat dengan penuh cinta, mayo lumer, dan harapan semoga bahagia selalu 💙🧡
+                Risol Mayo Arum · @altewnative
             </p>
         </div>
     </footer>
@@ -357,7 +357,7 @@
         <button onclick="scrollToCart()" class="w-full bg-arum-blue text-white p-3.5 rounded-2xl border-2 border-arum-blue-dark shadow-retro-orange flex items-center justify-between font-bold">
             <div class="flex items-center gap-2.5">
                 <span class="bg-arum-orange text-white w-8 h-8 rounded-xl flex items-center justify-center text-sm border border-white" id="floating-qty">0</span>
-                <span class="text-sm">Lihat Keranjang Jajan</span>
+                <span class="text-sm">Lihat keranjang</span>
             </div>
             <div class="flex items-center gap-1.5">
                 <span id="floating-total" class="text-arum-yellow font-retro text-base">Rp 0</span>
@@ -374,8 +374,8 @@
             <div class="w-24 h-24 mx-auto bg-arum-orange-light rounded-full border-3 border-arum-orange flex items-center justify-center text-5xl mb-4 animate-bounce">
                 <span id="cooking-emoji">🍳</span>
             </div>
-            <h3 id="cooking-title" class="font-retro text-2xl text-arum-blue mb-2">Sebentar yaa...</h3>
-            <p id="cooking-desc" class="text-sm font-semibold text-slate-600 mb-5"> Arum lagi manasin minyak goreng... 🔥</p>
+            <h3 id="cooking-title" class="font-retro text-2xl text-arum-blue mb-2">preparing your order</h3>
+            <p id="cooking-desc" class="text-sm font-semibold text-slate-600 mb-5"> lagi siapin pesananmu.</p>
             
             <!-- Progress Bar -->
             <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden border-2 border-arum-blue-dark p-0.5">
@@ -397,7 +397,7 @@
                         STRUK PESANANMU
                     </div>
                     <h2 class="font-retro text-3xl text-arum-orange">Risol Mayo Arum</h2>
-                    <p class="text-xs text-slate-500 font-medium">Warung Jajanan Paling Gemas Se-Galaksi</p>
+                    <p class="text-xs text-slate-500 font-medium">your local risol dealer</p>
                     
                     <div class="mt-3 bg-arum-blue-light border-2 border-arum-blue rounded-2xl py-2 px-4 inline-block">
                         <span class="text-xs font-bold text-arum-blue-dark block">NOMOR ANTREAN KAMU</span>
@@ -409,7 +409,7 @@
                 <div class="py-3 border-b-2 border-dashed border-slate-300 text-xs space-y-1 font-medium text-slate-600">
                     <div class="flex justify-between">
                         <span>Pemesan:</span>
-                        <span id="receipt-name" class="font-bold text-slate-800">Bestie Arum</span>
+                        <span id="receipt-name" class="font-bold text-slate-800">pelanggan</span>
                     </div>
                     <div class="flex justify-between">
                         <span>Waktu Order:</span>
@@ -423,7 +423,7 @@
 
                 <!-- Itemized List -->
                 <div class="py-3 border-b-2 border-dashed border-slate-300">
-                    <p class="text-xs font-bold text-arum-blue-dark mb-2 uppercase tracking-wider">Detail Jajanan:</p>
+                    <p class="text-xs font-bold text-arum-blue-dark mb-2 uppercase tracking-wider">detail pesanan:</p>
                     <div id="receipt-items-list" class="space-y-2 text-sm">
                         <!-- Injected via JS -->
                     </div>
@@ -431,8 +431,8 @@
 
                 <!-- Note Display -->
                 <div id="receipt-note-box" class="my-3 bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-xs">
-                    <span class="font-bold text-amber-800">Catatan buat Kak Arum:</span>
-                    <p id="receipt-note-text" class="text-slate-700 italic mt-0.5">"Banyakin mayonya kak!"</p>
+                    <span class="font-bold text-amber-800">catatan:</span>
+                    <p id="receipt-note-text" class="text-slate-700 italic mt-0.5">"extra mayo, please"</p>
                 </div>
 
                 <!-- Grand Total -->
@@ -444,37 +444,37 @@
                 <!-- Cute Quote / Gombalan -->
                 <div class="mt-4 text-center bg-arum-orange-light rounded-2xl p-3 border border-arum-orange/30">
                     <p id="receipt-quote" class="text-xs font-bold text-arum-orange">
-                        "Makasih udah jajan! Semoga harimu selumer risol mayo Arum~ 🧡"
+                        "makasih udah order!"
                     </p>
                 </div>
 
                 <!-- Panduan 2 Langkah Gemas: Simpan Struk & Kirim ke X -->
                 <div class="mt-4 bg-arum-blue-light/70 border-2 border-arum-blue rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-arum-blue-dark">📌 Ikuti 2 Langkah Ini Yuk!</span>
+                        <span class="text-xs font-bold text-arum-blue-dark">next step</span>
                         <span id="saved-status-badge" class="hidden text-[11px] bg-green-500 text-white font-bold px-2 py-0.5 rounded-full animate-pop">
-                            ✅ Struk Tersimpan!
+                            struk tersimpan
                         </span>
                     </div>
 
                     <!-- Langkah 1: Download Gambar Struk -->
                     <button id="btn-save-receipt" onclick="downloadReceiptImage()" class="w-full bg-arum-yellow hover:bg-amber-300 text-arum-blue-dark font-bold py-2.5 px-3 rounded-xl border-2 border-arum-blue-dark shadow-retro-sm text-xs sm:text-sm flex items-center justify-center gap-2 active:translate-y-0.5 transition-all cursor-pointer">
-                        <span>1️⃣ Simpan Struk (Download Gambar) 📸</span>
+                        <span>1. simpan struk</span>
                     </button>
 
                     <!-- Langkah 2: Kirim ke X -->
                     <button id="btn-send-x" onclick="startDeliveryToX()" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-2.5 px-3 rounded-xl border-2 border-arum-blue-dark shadow-retro-sm text-xs sm:text-sm flex items-center justify-center gap-2 active:translate-y-0.5 transition-all cursor-pointer">
-                        <span>2️⃣ Kirim Orderan ke 𝕏 (@altewnative) 🛵💨</span>
+                        <span>2. kirim ke X (@altewnative)</span>
                     </button>
                 </div>
 
                 <!-- Action Buttons Cadangan -->
                 <div class="mt-3 grid grid-cols-2 gap-2">
                     <button onclick="copyReceiptText()" class="bg-white hover:bg-slate-100 text-arum-blue-dark font-bold py-2 px-3 rounded-xl border-2 border-slate-300 text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
-                        <span>📋 Salin Teks</span>
+                        <span>salin teks</span>
                     </button>
                     <button onclick="orderAgain()" class="bg-arum-orange/15 hover:bg-arum-orange/25 text-arum-orange font-bold py-2 px-3 rounded-xl border-2 border-arum-orange/40 text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer">
-                        <span>🔄 Jajan Lagi!</span>
+                        <span>order lagi</span>
                     </button>
                 </div>
             </div>
@@ -507,9 +507,9 @@
                 <div class="absolute bottom-2 left-4 right-4 h-1.5 animate-road rounded-full"></div>
             </div>
 
-            <h3 id="delivery-title" class="font-retro text-2xl text-arum-orange mt-2">Bremmm~ Ngebut! 🛵</h3>
+            <h3 id="delivery-title" class="font-retro text-2xl text-arum-orange mt-2">on my way 🛵</h3>
             <p id="delivery-desc" class="text-sm font-semibold text-slate-600 mt-1 mb-4">
-                Kak Arum lagi ngegas nganterin struk orderanmu ke X (@altewnative)...
+                strukmu lagi otw ke @altewnative.
             </p>
 
             <!-- Progress Bar Pengiriman -->
@@ -520,14 +520,14 @@
             <!-- Fallback Manual Action (Muncul setelah selesai / jika pop-up diblokir browser) -->
             <div id="delivery-done-box" class="hidden space-y-2.5 pt-2 border-t-2 border-dashed border-slate-200 animate-pop">
                 <p class="text-xs font-bold text-green-600">
-                    🎉 Yeay! Tab X sudah dibuka! Jangan lupa lampirin gambar struk yang tadi disimpan ya~
+                    X sudah dibuka. lampirkan struk yang tadi kamu simpan, lalu post.
                 </p>
                 <div class="grid grid-cols-2 gap-2">
                     <button onclick="openXIntentNow()" class="bg-slate-900 hover:bg-black text-white font-bold py-2.5 px-3 rounded-xl border-2 border-arum-blue-dark text-xs cursor-pointer">
-                        🚀 Buka X Lagi
+                        buka X lagi
                     </button>
                     <button onclick="copyTweetTextOnly()" class="bg-arum-blue-light hover:bg-blue-200 text-arum-blue-dark font-bold py-2.5 px-3 rounded-xl border-2 border-arum-blue text-xs cursor-pointer">
-                        📋 Salin Teks Tweet
+                        salin teks Tweet
                     </button>
                 </div>
                 <button onclick="backToReceiptFromDelivery()" class="w-full text-xs font-bold text-slate-400 hover:text-arum-blue underline pt-1 cursor-pointer">
@@ -551,8 +551,8 @@
                 frameColor: 'orange',
                 category: 'gurih',
                 tag: 'Best Seller ⭐',
-                desc: 'Lumer mayo, smoked beef, dan telur rebus yang bikin meleleh!',
-                reaction: 'Asiiik, Risol Mayo masuk keranjang! Siap-siap lumer 🤤',
+                desc: 'mayo creamy, smoked beef, dan telur rebus. the classic.',
+                reaction: 'risol mayo masuk keranjang.',
                 svgIllustration: `
                     <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-md">
                         <!-- Piring -->
@@ -583,8 +583,8 @@
                 frameColor: 'blue',
                 category: 'gurih',
                 tag: 'Gurih Poll 🔥',
-                desc: 'Isian ayam suwir gurih melimpah ruah sampai gigitan terakhir!',
-                reaction: 'Mantap! Risol Ayam Suwir siap manjain lidahmu 🍗✨',
+                desc: 'ayam suwir gurih, dibalut kulit risol yang renyah.',
+                reaction: 'risol ayam masuk keranjang.',
                 svgIllustration: `
                     <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-md">
                         <!-- Daun Pisang -->
@@ -612,8 +612,8 @@
                 frameColor: 'orange',
                 category: 'gurih',
                 tag: 'Hemat 3k 💸',
-                desc: 'Klasik hemat, isian wortel kentang lembut yang ramah di kantong!',
-                reaction: 'Tim Risol Sayur 3k merapat! Hemat tapi nikmat 🥕🥔',
+                desc: 'wortel dan kentang, klasik yang selalu bisa diandalkan.',
+                reaction: 'risol sayur masuk keranjang.',
                 svgIllustration: `
                     <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-md">
                         <ellipse cx="60" cy="82" rx="46" ry="11" fill="#E0F2FE" stroke="#063985" stroke-width="2.5"/>
@@ -640,8 +640,8 @@
                 frameColor: 'blue',
                 category: 'manis',
                 tag: 'Pecinta Matcha 🍵',
-                desc: 'Kriuk di luar, lumer saus matcha premium wangi di dalam!',
-                reaction: 'Wihh Risol Matcha! Lumer ijonya bikin hati adem 🍵💚',
+                desc: 'kulit renyah dengan isian matcha creamy.',
+                reaction: 'matcha agenda secured.',
                 svgIllustration: `
                     <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-md">
                         <ellipse cx="60" cy="82" rx="46" ry="11" fill="#DCFCE7" stroke="#063985" stroke-width="2.5"/>
@@ -667,8 +667,8 @@
                 frameColor: 'orange',
                 category: 'manis',
                 tag: 'Lumer Banget 🍫',
-                desc: 'Perpaduan coklat lumer + parutan keju gurih yang anti gagal!',
-                reaction: 'Coklat ketemu keju emang gak pernah salah! Yummy 🍫🧀',
+                desc: 'coklat lumer dan keju. sweet meets salty.',
+                reaction: 'coklat keju masuk keranjang.',
                 svgIllustration: `
                     <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-md">
                         <ellipse cx="60" cy="82" rx="46" ry="11" fill="#FEF3C7" stroke="#063985" stroke-width="2.5"/>
@@ -695,8 +695,8 @@
                 frameColor: 'blue',
                 category: 'manis',
                 tag: 'Empuk Gemoy 💜',
-                desc: 'Donat ubi ungu empuk menul-menul dengan glaze cantik!',
-                reaction: 'Tim Donat Ubee merapat! Empuknya kayak pipi kamu 💜🍩',
+                desc: 'donat ubi ungu yang empuk dengan glaze manis.',
+                reaction: 'donat ubee masuk keranjang.',
                 svgIllustration: `
                     <svg viewBox="0 0 120 100" class="w-28 h-24 mx-auto drop-shadow-md">
                         <!-- Donat Belakang -->
@@ -718,11 +718,11 @@
         ];
 
         const cuteQuotes = [
-            "Makasih udah jajan! Semoga harimu selumer Risol Mayo Arum~ 🧡💙",
-            "Jajan hari ini, traktiran beneran besok ya! Amin paling serius ✨",
-            "Katanya makan risol bikin tingkat kegemasan naik 200%. Valid no debat! 🥟",
-            "Pesanan diterima! Kak Arum doain rezekimu lancar biar bisa borong tiap hari 💸",
-            "Jangan lupa senyum! Kamu lebih manis daripada Risol Coklat Keju lho~ 🍫😊"
+            "makasih udah support arum.",
+            "semoga risolnya sampai sebelum laparnya hilang.",
+            "satu risol biasanya cuma pemanasan.",
+            "see you on your next snack break.",
+            "good food, good day."
         ];
 
         // State Aplikasi
@@ -849,10 +849,10 @@
             cart[id] += delta;
             if (cart[id] <= 0) {
                 delete cart[id];
-                showToast('Yah, itemnya dikeluarin dari keranjang 😢');
+                showToast('item dihapus.');
             } else if (delta > 0) {
                 const item = menuData.find(m => m.id === id);
-                showToast(`Nambah lagi! Total ${item.name}: ${cart[id]} pcs 🎉`);
+                showToast(`${item.name}: ${cart[id]} pcs`);
             }
             renderMenu();
             renderCart();
@@ -860,7 +860,7 @@
 
         function clearCart() {
             cart = {};
-            showToast('Keranjang sudah dikosongkan! Siap pilih ulang ✨');
+            showToast('keranjang dikosongkan.');
             renderMenu();
             renderCart();
         }
@@ -937,7 +937,7 @@
             });
 
             const names = picked.map(i => i.name).join(' + ');
-            showToast(`🎲 Takdir memilihkan: ${names}!`);
+            showToast(`hasil gacha: ${names}`);
             renderMenu();
             renderCart();
         }
@@ -999,23 +999,23 @@
             // Step 1
             bar.style.width = '20%';
             emoji.textContent = '🔥';
-            title.textContent = 'Sebentar yaa...';
-            desc.textContent = 'Kak Arum lagi manasin minyak goreng...';
+            title.textContent = 'preparing your order';
+            desc.textContent = 'lagi siapin pesananmu.';
 
             // Step 2
             setTimeout(() => {
                 bar.style.width = '60%';
                 emoji.textContent = '🥟';
-                title.textContent = 'Srenggg~ Kriuk!';
-                desc.textContent = 'Lagi ngegoreng risol biar keemasan & lumer... ✨';
+                title.textContent = 'in the kitchen';
+                desc.textContent = 'simulasi pesanan lagi digoreng.';
             }, 900);
 
             // Step 3
             setTimeout(() => {
                 bar.style.width = '95%';
                 emoji.textContent = '🛍️';
-                title.textContent = 'Lagi dibungkus!';
-                desc.textContent = 'Masukin cabe rawit & doa terbaik buat kamu~';
+                title.textContent = 'packing up';
+                desc.textContent = 'struk hampir siap.';
             }, 1800);
 
             // Step 4: Tampilkan Struk
@@ -1035,12 +1035,12 @@
             document.getElementById('saved-status-badge').classList.add('hidden');
             const saveBtn = document.getElementById('btn-save-receipt');
             saveBtn.className = 'w-full bg-arum-yellow hover:bg-amber-300 text-arum-blue-dark font-bold py-2.5 px-3 rounded-xl border-2 border-arum-blue-dark shadow-retro-sm text-xs sm:text-sm flex items-center justify-center gap-2 active:translate-y-0.5 transition-all cursor-pointer';
-            saveBtn.innerHTML = '<span>1️⃣ Simpan Struk (Download Gambar) 📸</span>';
+            saveBtn.innerHTML = '<span>1. simpan struk</span>';
 
             const nameInput = document.getElementById('customer-name').value.trim();
             const noteInput = document.getElementById('order-note').value.trim();
-            const customerName = nameInput || 'Bestie Kesayangan Arum';
-            const orderNote = noteInput || 'Dibikinin spesial pake penuh cinta 💙';
+            const customerName = nameInput || 'pelanggan';
+            const orderNote = noteInput || '-';
 
             // Format waktu saat ini
             const now = new Date();
@@ -1107,7 +1107,7 @@
             renderMenu();
             renderCart();
             closeReceipt();
-            showToast('Siap terima orderan berikutnya! 🥳');
+            showToast('siap untuk order berikutnya.');
         }
 
         // ==========================================
@@ -1194,7 +1194,7 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = '#0A58CA';
             ctx.font = 'bold 16px "Fredoka", sans-serif';
-            ctx.fillText('✨ STRUK ORDERAN GEMAS ✨', width / 2, y);
+            ctx.fillText('STRUK PESANAN', width / 2, y);
 
             y += 44;
             ctx.fillStyle = '#F25C05';
@@ -1286,7 +1286,7 @@
             ctx.textAlign = 'left';
             ctx.fillStyle = '#92400E';
             ctx.font = 'bold 15px "Fredoka", sans-serif';
-            ctx.fillText('Catatan untuk Kak Arum:', cardX + 44, y + 24);
+            ctx.fillText('Catatan:', cardX + 44, y + 24);
 
             ctx.fillStyle = '#334155';
             ctx.font = '20px "Gochi Hand", "Comic Sans MS", cursive';
@@ -1300,7 +1300,7 @@
             ctx.textAlign = 'left';
             ctx.fillStyle = '#063985';
             ctx.font = 'bold 24px "Fredoka", sans-serif';
-            ctx.fillText('TOTAL JAJAN:', cardX + 32, y);
+            ctx.fillText('TOTAL:', cardX + 32, y);
 
             ctx.textAlign = 'right';
             ctx.fillStyle = '#F25C05';
@@ -1312,7 +1312,7 @@
             ctx.textAlign = 'center';
             ctx.fillStyle = '#64748B';
             ctx.font = 'bold 15px "Fredoka", sans-serif';
-            ctx.fillText('Jangan lupa tag @altewnative di X yaa! 🧡💙', width / 2, y);
+            ctx.fillText('@altewnative · thank you for ordering', width / 2, y);
 
             // Trigger Download Gambar PNG
             const link = document.createElement('a');
@@ -1327,16 +1327,16 @@
             document.getElementById('saved-status-badge').classList.remove('hidden');
             const saveBtn = document.getElementById('btn-save-receipt');
             saveBtn.className = 'w-full bg-green-500 hover:bg-green-600 text-white font-bold py-2.5 px-3 rounded-xl border-2 border-arum-blue-dark shadow-retro-sm text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer';
-            saveBtn.innerHTML = '<span>✅ Struk Tersimpan! Lanjut Langkah 2 👇</span>';
+            saveBtn.innerHTML = '<span>struk tersimpan Lanjut Langkah 2 👇</span>';
 
-            showToast('Struk berhasil disimpan! Sekarang klik Kirim ke X ya 🛵💨');
+            showToast('struk tersimpan. lanjut kirim ke X.');
         }
 
         // ==========================================
         // PENGIRIMAN SKUTER & INTEGRASI X (@altewnative)
         // ==========================================
         function buildTweetText() {
-            if (!currentReceiptData) return 'habis jajan risol kak arum @altewnative nih!! 🥟✨';
+            if (!currentReceiptData) return 'order risol di @altewnative';
 
             const itemListText = currentReceiptData.items
                 .map(i => `${i.name} (${i.qty}x)`)
@@ -1344,7 +1344,7 @@
 
             const totalText = `Rp ${currentReceiptData.grandTotal.toLocaleString('id-ID')}`;
 
-            return `habis jajan risol kak arum @altewnative nih!! 🥟✨ pesen ${itemListText} (total ${totalText})~ kriuk lumer parah!! jangan lupa lampirin struknya ya gengs 🛵💨`;
+            return `order risol di @altewnative: ${itemListText}. total ${totalText}. struk terlampir.`;
         }
 
         function openXIntentNow() {
@@ -1356,7 +1356,7 @@
         function startDeliveryToX() {
             // Pengingat ramah jika pengguna belum menyimpan struk
             if (!hasSavedReceipt) {
-                showToast('💡 Tips: Simpan struk dulu (Langkah 1) biar bisa dilampirin di X ya!');
+                showToast('simpan struk dulu untuk dilampirkan di X.');
                 const saveBtn = document.getElementById('btn-save-receipt');
                 saveBtn.classList.add('animate-pop', 'ring-4', 'ring-arum-orange');
                 setTimeout(() => saveBtn.classList.remove('animate-pop', 'ring-4', 'ring-arum-orange'), 700);
@@ -1376,25 +1376,25 @@
             doneBox.classList.add('hidden');
 
             bar.style.width = '15%';
-            title.textContent = 'Bremmm~ Ngebut! 🛵';
-            desc.textContent = 'Kak Arum lagi ngegas nganterin struk orderanmu ke X (@altewnative)...';
+            title.textContent = 'on my way 🛵';
+            desc.textContent = 'strukmu lagi otw ke @altewnative.';
 
             setTimeout(() => {
                 bar.style.width = '55%';
-                title.textContent = 'Tin! Tin! Permisi~ 💨';
-                desc.textContent = 'Siapin gambar strukmu buat dilampirin di tweet ya bestie!';
+                title.textContent = 'otw';
+                desc.textContent = 'siapkan gambar struk untuk dilampirkan.';
             }, 950);
 
             setTimeout(() => {
                 bar.style.width = '92%';
-                title.textContent = 'Dikit lagi nyampe X! ✨';
-                desc.textContent = 'Membuka halaman tweet otomatis buat @altewnative...';
+                title.textContent = 'almost there';
+                desc.textContent = 'membuka halaman post di X.';
             }, 1900);
 
             deliveryTimer = setTimeout(() => {
                 bar.style.width = '100%';
-                title.textContent = 'Sampe Tujuan! 🎉';
-                desc.textContent = 'Silakan post tweet kamu & lampirin foto struknya yaa~';
+                title.textContent = 'made it!';
+                desc.textContent = 'lampirkan struk, lalu post untuk mengirim pesanan.';
                 doneBox.classList.remove('hidden');
 
                 // Otomatis arahkan ke X Web Intent
@@ -1416,9 +1416,9 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('Teks tweet ke @altewnative berhasil disalin! 📋✨');
+                showToast('teks post disalin.');
             } catch (err) {
-                showToast('Gagal menyalin teks 😢');
+                showToast('gagal menyalin teks.');
             }
             document.body.removeChild(textarea);
         }
@@ -1455,9 +1455,9 @@ Status: LUNAS`;
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('Struk gemas berhasil disalin! Tinggal paste ke chat 📋✨');
+                showToast('teks struk disalin.');
             } catch (err) {
-                showToast('Gagal menyalin struk 😢');
+                showToast('gagal menyalin struk.');
             }
             document.body.removeChild(textarea);
         }
