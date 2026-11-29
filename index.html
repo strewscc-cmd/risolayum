@@ -297,7 +297,20 @@
                                 <input type="text" id="customer-name" placeholder="nama atau username X" class="w-full px-3.5 py-2 text-sm bg-slate-50 border-2 border-slate-300 focus:border-arum-blue rounded-xl outline-none transition-colors font-medium">
                             </div>
 
-                            <!-- Catatan Lucu Preset -->
+                            <div>
+<label class="block text-xs font-bold text-arum-blue-dark mb-1">who's it for?</label>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<label class="border-2 rounded-xl p-2 cursor-pointer"><input type="radio" name="order-purpose" value="self" checked onchange="toggleGift()"> for myself</label>
+<label class="border-2 rounded-xl p-2 cursor-pointer"><input type="radio" name="order-purpose" value="gift" onchange="toggleGift()"> for someone else ♡</label>
+</div>
+<div id="gift-fields" class="hidden mt-2 space-y-2">
+<label class="block text-xs font-bold">username X penerima</label>
+<input id="gift-recipient" type="text" maxlength="16" placeholder="@username" class="w-full border-2 rounded-xl p-2 text-sm">
+<label class="block text-xs font-bold">pesan personal (opsional, tampil di struk publik)</label>
+<input id="gift-message" type="text" maxlength="100" placeholder="a little something for you..." class="w-full border-2 rounded-xl p-2 text-sm">
+<p class="text-xs text-slate-500">username penerima akan ikut di-mention di X.</p>
+</div></div>
+<!-- Catatan Lucu Preset -->
                             <div>
                                 <label class="block text-xs font-bold text-arum-blue-dark mb-1">catatan pesanan (opsional)</label>
                                 <div class="flex flex-wrap gap-1.5 mb-2">
@@ -411,6 +424,7 @@
                         <span>Pemesan:</span>
                         <span id="receipt-name" class="font-bold text-slate-800">pelanggan</span>
                     </div>
+<div id="receipt-recipient-row" class="hidden flex justify-between"><span>Untuk:</span><span id="receipt-recipient" class="font-bold"></span></div>
                     <div class="flex justify-between">
                         <span>Waktu Order:</span>
                         <span id="receipt-time" class="font-bold text-slate-800">-</span>
@@ -1050,7 +1064,17 @@
         // ==========================================
         // CHECKOUT & SIMULASI MEMASAK KAK ARUM
         // ==========================================
-        function processCheckout() {
+        function toggleGift() {
+ const gift=document.querySelector('input[name="order-purpose"]:checked').value==='gift';
+ document.getElementById('gift-fields').classList.toggle('hidden',!gift);
+}
+let pendingGift=null;
+function processCheckout() {
+ const gift=document.querySelector('input[name="order-purpose"]:checked').value==='gift';
+ const input=document.getElementById('gift-recipient');
+ const handle=input.value.trim().replace(/^@/,'');
+ if(gift && !/^[A-Za-z0-9_]{1,15}$/.test(handle)){showToast('masukkan username X penerima yang valid.');input.focus();return;}
+ pendingGift=gift?{recipient:'@'+handle,message:document.getElementById('gift-message').value.trim()}:null;
             const modal = document.getElementById('receipt-modal');
             const cookingView = document.getElementById('cooking-view');
             const finalView = document.getElementById('final-receipt-view');
@@ -1110,7 +1134,7 @@
             const nameInput = document.getElementById('customer-name').value.trim();
             const noteInput = document.getElementById('order-note').value.trim();
             const customerName = nameInput || 'pelanggan';
-            const orderNote = noteInput || '-';
+            const orderNote = [noteInput,pendingGift?.message ? 'Pesan hadiah: '+pendingGift.message : ''].filter(Boolean).join(' | ') || '-';
 
             // Format waktu saat ini
             const now = new Date();
@@ -1119,6 +1143,9 @@
 
             document.getElementById('receipt-queue').textContent = queueCode;
             document.getElementById('receipt-name').textContent = customerName;
+ const recipientRow=document.getElementById('receipt-recipient-row');
+ recipientRow.classList.toggle('hidden',!pendingGift);
+ document.getElementById('receipt-recipient').textContent=pendingGift?.recipient||'';
             document.getElementById('receipt-time').textContent = timeStr;
             document.getElementById('receipt-note-text').textContent = `"${orderNote}"`;
 
@@ -1161,7 +1188,8 @@
                 items: itemSummaryList,
                 grandTotal,
                 quote: randomQuote,
-                tweetCaption: orderCaptions[Math.floor(Math.random() * orderCaptions.length)]
+                recipient: pendingGift?.recipient || '',
+                tweetCaption: pendingGift ? (["a little treat for {to} ♡ ordered from @altewnative","{to}, ada risol buat kamu. from @altewnative","sending a little snack your way, {to}. @altewnative","{to}, today's treat is on me. @altewnative","random act of jajan for {to} via @altewnative","{to}, you deserve a snack break. order placed at @altewnative","titip jajanan buat {to} di @altewnative","a small surprise for {to}, courtesy of @altewnative","{to}, jangan lupa ngemil hari ini. @altewnative","snack delivery for {to} incoming... @altewnative","just because. a little treat for {to} from @altewnative","{to}, risol secured for you. @altewnative","hari ini gantian traktir {to}. order di @altewnative","a little something to make your day, {to}. @altewnative","{to}, check your snack mail 🧾 @altewnative"])[Math.floor(Math.random()*15)].replace('{to}',pendingGift.recipient) : orderCaptions[Math.floor(Math.random() * orderCaptions.length)]
             };
         }
 
@@ -1173,6 +1201,11 @@
         }
 
         function orderAgain() {
+            document.querySelector('input[name="order-purpose"][value="self"]').checked=true;
+            document.getElementById('gift-recipient').value='';
+            document.getElementById('gift-message').value='';
+            toggleGift();
+            pendingGift=null;
             cart = {};
             document.getElementById('order-note').value = '';
             renderMenu();
@@ -1222,7 +1255,7 @@
             // Atur font catatan dulu supaya hitungan baris pas dengan yang digambar
             ctx.font = '20px "Gochi Hand", "Comic Sans MS", cursive';
             const noteLines = wrapCanvasText(ctx, `"${data.orderNote}"`, 480);
-            const dynamicHeight = 560 + (data.items.length * 46) + (noteLines.length * 24);
+            const dynamicHeight = 560 + (data.recipient ? 30 : 0) + (data.items.length * 46) + (noteLines.length * 24);
             canvas.height = dynamicHeight;
 
             // 1. Background Retro Cream + Border Biru Tua
@@ -1298,6 +1331,7 @@
             ctx.fillStyle = '#0F172A';
             ctx.font = 'bold 18px "Fredoka", sans-serif';
             ctx.fillText(data.customerName, cardX + cardW - 32, y);
+ if(data.recipient){y+=30;ctx.textAlign='left';ctx.fillStyle='#475569';ctx.fillText('Untuk:',cardX+32,y);ctx.textAlign='right';ctx.fillStyle='#0F172A';ctx.fillText(data.recipient,cardX+cardW-32,y);}
 
             y += 30;
             ctx.textAlign = 'left';
@@ -1505,7 +1539,7 @@
             const fullText = 
 `🥟 *STRUK RISOL MAYO ARUM* 🥟
 No. Antrean: ${queue}
-Pemesan: ${name}
+Pemesan: ${name}${currentReceiptData?.recipient ? '\nUntuk: '+currentReceiptData.recipient : ''}
 ----------------------------
 ${itemsText}----------------------------
 Total : *${total}*
