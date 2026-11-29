@@ -730,6 +730,38 @@
         let currentFilter = 'all';
         let orderCounter = Math.floor(Math.random() * 89) + 10;
         let hasSavedReceipt = false;
+        const orderCaptions = [
+    "another day, another jajan. order placed at @altewnative 🥟",
+    "risol secured. @altewnative",
+    "snack break pending... order placed at @altewnative",
+    "hari ini agendanya jajan risol di @altewnative",
+    "a little treat for myself, courtesy of @altewnative ♡",
+    "craving acknowledged. order placed at @altewnative",
+    "lagi pengin risol, akhirnya order di @altewnative",
+    "my snack era continues with @altewnative",
+    "one thing about me: selalu ada alasan buat jajan. @altewnative",
+    "risol on the agenda today. @altewnative",
+    "self reward kali ini: risol dari @altewnative",
+    "just placed my order at @altewnative. now we wait.",
+    "jajan dulu, urusan lain nanti. @altewnative",
+    "a very important snack-related decision was made today. @altewnative",
+    "order risol dulu di @altewnative, siapa tau ada yang mau ikutan.",
+    "today's little treat: risol dari @altewnative",
+    "snack plans? sorted. @altewnative",
+    "mampir ke @altewnative buat jajan risol 🧾",
+    "not a want, a snack emergency. @altewnative",
+    "plot twist hari ini: checkout risol di @altewnative",
+    "just me and my never-ending snack agenda. @altewnative",
+    "kalau ditanya lagi ngapain, lagi order risol di @altewnative",
+    "risol loading... @altewnative",
+    "a small purchase for a very specific craving. @altewnative",
+    "ada agenda ngemil hari ini. order di @altewnative",
+    "my kind of retail therapy: jajan risol di @altewnative",
+    "snack mission initiated. @altewnative 🛵",
+    "akhirnya checkout juga di @altewnative",
+    "in case anyone needs a jajan idea: aku baru order di @altewnative",
+    "order placed, cravings in progress. @altewnative"
+];
         let currentReceiptData = null;
         let deliveryTimer = null;
 
@@ -1090,7 +1122,8 @@
                 orderNote,
                 items: itemSummaryList,
                 grandTotal,
-                quote: randomQuote
+                quote: randomQuote,
+                tweetCaption: orderCaptions[Math.floor(Math.random() * orderCaptions.length)]
             };
         }
 
@@ -1336,15 +1369,7 @@
         // PENGIRIMAN SKUTER & INTEGRASI X (@altewnative)
         // ==========================================
         function buildTweetText() {
-            if (!currentReceiptData) return 'order risol di @altewnative';
-
-            const itemListText = currentReceiptData.items
-                .map(i => `${i.name} (${i.qty}x)`)
-                .join(', ');
-
-            const totalText = `Rp ${currentReceiptData.grandTotal.toLocaleString('id-ID')}`;
-
-            return `order risol di @altewnative: ${itemListText}. total ${totalText}. struk terlampir.`;
+            return currentReceiptData?.tweetCaption || 'order risol di @altewnative';
         }
 
         function openXIntentNow() {
