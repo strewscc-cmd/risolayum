@@ -215,8 +215,8 @@
         <!-- Tombol Gacha & Shortcut Keranjang -->
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button onclick="gachaMenu()" class="group relative inline-flex items-center gap-2 bg-arum-yellow hover:bg-amber-300 text-arum-blue-dark font-bold px-5 py-3 rounded-2xl border-2 border-arum-blue-dark shadow-retro active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer">
-                <span class="text-xl group-hover:rotate-180 transition-transform duration-500">🎲</span>
-                <span>bingung pilih? serahkan ke gacha</span>
+                <span class="text-xl group-hover:rotate-180 transition-transform duration-500">📦</span>
+                <span>Arum, Surprise Me!</span>
             </button>
 
             <button onclick="toggleCart()" class="md:hidden inline-flex items-center gap-2 bg-arum-blue text-white font-bold px-5 py-3 rounded-2xl border-2 border-arum-blue-dark shadow-retro-orange active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">
@@ -958,20 +958,58 @@
         // ==========================================
         // GACHA MENU ACAK
         // ==========================================
+        let surpriseTimer = null;
+        let surpriseSelection = null;
         function gachaMenu() {
-            // Pilih 2 atau 3 menu acak
-            const shuffled = [...menuData].sort(() => 0.5 - Math.random());
-            const pickCount = Math.floor(Math.random() * 2) + 2; // 2-3 item
-            const picked = shuffled.slice(0, pickCount);
-
-            picked.forEach(item => {
-                cart[item.id] = (cart[item.id] || 0) + 1;
-            });
-
-            const names = picked.map(i => i.name).join(' + ');
-            showToast(`hasil gacha: ${names}`);
-            renderMenu();
-            renderCart();
+            const modal = document.getElementById('surprise-modal');
+            document.getElementById('surprise-options').classList.remove('hidden');
+            document.getElementById('surprise-result').classList.add('hidden');
+            surpriseSelection = null;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeSurprise() {
+            clearTimeout(surpriseTimer);
+            surpriseSelection = null;
+            const modal = document.getElementById('surprise-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function pickSurprise(budget) {
+            if (![15000,20000,35000].includes(budget)) return;
+            const combinations = [];
+            function collect(index, remaining, items) {
+                if (remaining === 0) { combinations.push(items.slice()); return; }
+                for (let i=index; i<menuData.length; i++) {
+                    const item=menuData[i];
+                    if (item.price>0 && item.price<=remaining) collect(i,remaining-item.price,[...items,item]);
+                }
+            }
+            collect(0,budget,[]);
+            if (!combinations.length) { showToast('paket belum tersedia.'); return; }
+            const varied = combinations.filter(items => new Set(items.map(i=>i.id)).size>=2);
+            const pool = varied.length ? varied : combinations;
+            surpriseSelection = pool[Math.floor(Math.random()*pool.length)];
+            document.getElementById('surprise-options').classList.add('hidden');
+            const result=document.getElementById('surprise-result');
+            result.classList.remove('hidden');
+            result.innerHTML='<div class="text-6xl animate-bounce">📦</div><p class="mt-3 text-sm">picking your snacks...</p>';
+            surpriseTimer=setTimeout(()=>{
+                if (!surpriseSelection) return;
+                const counts = new Map();
+                surpriseSelection.forEach(item=>counts.set(item,(counts.get(item)||0)+1));
+                result.innerHTML='<h3 class="font-retro text-xl text-arum-blue-dark">your surprise is here!</h3>';
+                counts.forEach((qty,item)=>{const p=document.createElement('p');p.className='text-sm mt-2';p.textContent=item.name+' × '+qty;result.appendChild(p);});
+                const total=document.createElement('p');total.className='font-bold mt-3';total.textContent='Total: Rp '+budget.toLocaleString('id-ID');result.appendChild(total);
+                const button=document.createElement('button');button.type='button';button.className='mt-4 w-full bg-arum-orange text-white font-bold p-3 rounded-xl';button.textContent='masukkan ke keranjang';button.onclick=addSurprise;result.appendChild(button);
+            },1000);
+        }
+        function addSurprise() {
+            if (!surpriseSelection) return;
+            surpriseSelection.forEach(item=>{cart[item.id]=(cart[item.id]||0)+1;});
+            closeSurprise();
+            renderMenu();renderCart();
+            showToast('surprise box masuk keranjang.');
         }
 
         // ==========================================
@@ -1493,5 +1531,15 @@ Status: LUNAS`;
             renderCart();
         });
     </script>
+<div id="surprise-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 p-4 items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
+<div class="bg-white w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-3xl border-4 border-arum-blue-dark shadow-retro p-5 text-center">
+<div class="flex justify-end"><button type="button" onclick="closeSurprise()" aria-label="Tutup" class="font-bold text-xl px-2">×</button></div>
+<h2 id="surprise-title" class="font-retro text-2xl text-arum-blue-dark">Arum, Surprise Me!</h2>
+<p class="text-sm text-slate-600 mt-2">you set the budget, arum picks the snacks.</p>
+<div id="surprise-options" class="grid grid-cols-3 gap-2 mt-5">
+<button type="button" onclick="pickSurprise(15000)" class="rounded-2xl border-2 border-arum-blue-dark p-2 shadow-retro-sm bg-arum-yellow"><span class="block text-4xl">📦</span><span class="block font-bold text-xs mt-2">just a bite</span><span class="block font-retro text-xl text-arum-blue-dark">15K</span><span class="block text-xs">lapar dikit.</span></button><button type="button" onclick="pickSurprise(20000)" class="rounded-2xl border-2 border-arum-blue-dark p-2 shadow-retro-sm bg-arum-blue-light"><span class="block text-4xl">📦</span><span class="block font-bold text-xs mt-2">little treat</span><span class="block font-retro text-xl text-arum-blue-dark">20K</span><span class="block text-xs">self reward.</span></button><button type="button" onclick="pickSurprise(35000)" class="rounded-2xl border-2 border-arum-blue-dark p-2 shadow-retro-sm bg-arum-orange-light"><span class="block text-4xl">📦</span><span class="block font-bold text-xs mt-2">no regrets</span><span class="block font-retro text-xl text-arum-blue-dark">35K</span><span class="block text-xs">sekalian aja.</span></button>
+</div>
+<div id="surprise-result" class="hidden mt-4" aria-live="polite"></div>
+</div></div>
 </body>
 </html>
